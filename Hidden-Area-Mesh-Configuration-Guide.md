@@ -8,7 +8,7 @@ The meshes are usually applied when a game starts, so you'll need to reboot your
 
 ### 1. Enable Hidden Area Meshes, Test Mode, and increase all the radius settings to 0.5.
 
-<img src="https://github.com/user-attachments/assets/ee409e69-d975-4fdf-9845-73c48052e963" width="600"/>  
+<img src="https://github.com/user-attachments/assets/ee409e69-d975-4fdf-9845-73c48052e963" height="auto" width="600"/>  
 
 Test Mode inverts the hidden area mesh, only showing you the parts of the screen that will be hidden when Test Mode is later disabled.  
 
@@ -17,13 +17,13 @@ A higher value will result in smoother edges.
 
 ### 2. Start SteamVR Home via the SteamVR Settings, and (optionally) check the "Display VR View" option in SteamVR.
 
-<img src="https://github.com/user-attachments/assets/8fcbf851-93c6-4a4e-9db4-04372a0034b3" height="400"/><img src="https://github.com/user-attachments/assets/cca5f51c-c0f1-47e2-825f-48139e206fcd" height="200"/>
+<img src="https://github.com/user-attachments/assets/8fcbf851-93c6-4a4e-9db4-04372a0034b3" width="auto" height="400"/><img src="https://github.com/user-attachments/assets/cca5f51c-c0f1-47e2-825f-48139e206fcd" width="auto" height="200"/>
 
 Your displays will now look like this:
 
 | In Game (text added) | In HMD (note that displays are rotated) |
 |:-------:|:------:|
-|<img src="https://github.com/user-attachments/assets/b4266745-8e9d-46f6-bc97-dd78ade2d118" height="300"/>|<img src="https://github.com/user-attachments/assets/eddcb759-7189-4b03-ab1b-1d871e664044" height="300"/>|
+|<img src="https://github.com/user-attachments/assets/b4266745-8e9d-46f6-bc97-dd78ade2d118" width="auto" height="300"/>|<img src="https://github.com/user-attachments/assets/eddcb759-7189-4b03-ab1b-1d871e664044" width="auto" height="300"/>|
 
 ### 3. Adjust the settings to your liking.
 
@@ -37,14 +37,14 @@ Example of modified settings:
 
 | In Game | In HMD |
 |:-------:|:------:|
-|<img src="https://github.com/user-attachments/assets/9b4e5f81-0c95-4238-b8e3-390e26cf8adc" height="300"/>|<img src="https://github.com/user-attachments/assets/42b40058-0459-49d5-ad34-9a3fdfa32ad6" height="300"/>|
+|<img src="https://github.com/user-attachments/assets/9b4e5f81-0c95-4238-b8e3-390e26cf8adc" width="auto" height="300"/>|<img src="https://github.com/user-attachments/assets/42b40058-0459-49d5-ad34-9a3fdfa32ad6" width="auto" height="300"/>|
 
 ### 4. Once you're happy with how much is cut out, disable Test Mode and restart SteamVR Home again to see the result.
 
 | In Game | In HMD |
 |:-------:|:------:|
-|<img src="https://github.com/user-attachments/assets/b0723ab3-fc22-4b80-9e9d-a3602ee3cd74" height="300"/>  <br />With mesh|<img src="https://github.com/user-attachments/assets/a88cd5d9-93cb-4337-8ac1-c589b0f221f1" height="300"/>  <br />With mesh\*|
-|<img src="https://github.com/user-attachments/assets/0e187678-b928-4666-b619-21883e9eadce" height="300"/>  <br />Without mesh|<img src="https://github.com/user-attachments/assets/ee06674a-711b-4384-a79e-aac72ce4d7f0" height="300"/>  <br />Without mesh|
+|<img src="https://github.com/user-attachments/assets/b0723ab3-fc22-4b80-9e9d-a3602ee3cd74" width="auto" height="300"/>  <br />With mesh|<img src="https://github.com/user-attachments/assets/a88cd5d9-93cb-4337-8ac1-c589b0f221f1" width="auto" height="300"/>  <br />With mesh\*|
+|<img src="https://github.com/user-attachments/assets/0e187678-b928-4666-b619-21883e9eadce" width="auto" height="300"/>  <br />Without mesh|<img src="https://github.com/user-attachments/assets/ee06674a-711b-4384-a79e-aac72ce4d7f0" width="auto" height="300"/>  <br />Without mesh|
 
 \* The line you see in the bottom and right corners in the HMD view here is a bug in how SteamVR Home applies the mesh.
 I have not noticed it in other games.
