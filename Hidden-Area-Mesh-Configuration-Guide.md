@@ -1,4 +1,7 @@
 # Hidden Area Meshes
+
+![hero](https://github.com/user-attachments/assets/b0723ab3-fc22-4b80-9e9d-a3602ee3cd74)
+
 The Hidden Area Meshes are used to skip rendering the corners of the displays (since they aren't visible through the lenses anyway).
 This can improve the GPU performance in applications that use them, as well as reduce glare.
 
