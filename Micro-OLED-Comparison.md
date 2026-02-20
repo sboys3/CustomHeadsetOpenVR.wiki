@@ -3,7 +3,7 @@ This is very in depth review and comparison between the MeganeX and Dream Air by
 
 If you have any questions. Message me and I can add them to this document.
 
-For those who are nto a ware. There is a MeganeX MK1 and a MeganeX MK2. They share the same lenses and displays but the MK2 has a slightly better design for the rest of the headset. Although I only have an MK1, I wrote most things based on what you will get with the MK2.
+For those who are not aware. There is a MeganeX MK1 and a MeganeX MK2. They share the same lenses and displays but the MK2 has a slightly better design for the rest of the headset. Although I only have an MK1, I wrote most things based on what you will get with the MK2.
 
 ## Lenses
 ### MeganeX
