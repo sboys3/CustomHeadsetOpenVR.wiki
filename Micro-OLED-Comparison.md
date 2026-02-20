@@ -124,7 +124,7 @@ Both of the headsets were calibrated against the camera that was used for the di
 The MeganeX generally has a good distortion profile in the latest version of my driver. However it is still not perfectly flat. The distortion profile is stored as user editable JSON files and community members have made many alternatives. Although as the person in charge of selecting the default, I think the default is best.
 
 ### Dream Air
-The Dream Air is still problematic at the edges. Just like the MeganeX, it will probably get better with time. I think it might require shrinking the total FOV, however it might just be that things need to be redistributed through the image to get rid of all of the extra FOV packed into the outer edges. The warping reminds me of forcing more FOV onto the MeganeX. In a crude attempt to get the image to look more correct across the entire lens, I wound up with only 97x87 per eye with 2 degrees of canting which totals to 101x87 FOV. I also calibrated a camera and found the same numbers. There is a chance I have done something wrong so don't treat this as an absolute fact. I intend to update this with any developments.
+The Dream Air is still problematic at the edges. Just like the MeganeX, it will probably get better with time. I think it might require shrinking the total FOV, however it might just be that things need to be redistributed through the image to get rid of all of the extra FOV packed into the outer edges. The warping reminds me of forcing more FOV onto the MeganeX. I got 96.0x85.9 per eye and 100x85.9 total after calibrating the distortion for my FOV measurements. There is a chance I have done something wrong so don't treat this as an absolute fact but I am somewhat confident as it looks correct in the headset. I intend to update this with any developments.
 
 ### Distortion Photos
 These diagrams show the FOV and distortion of the default profiles by using a calibrated camera to look through the lens. The thin lines that extend outside the camera are the ground truth overlaid over the photo while the thicker blurry lines are rendered on the display of the headset. The ground truth boxes have the FOV that they cover from edge to edge listed. Each line is 2.5 degrees apart from its neighbors. The solid gray portions on the edges are outside of what the camera can see.  
@@ -141,15 +141,49 @@ These diagrams show the FOV and distortion of the default profiles by using a ca
 			<td><img src="Files/Micro-OLED-Comparison/Dream-Air-distortion-v1.43.7.webp" width="512"></td>
 		</tr>
 		<tr>
-			<td width="50%">This is the default in my driver as of 1.1.0. Lines are mostly straight although it has some localized distortions likely from the camera not being in the optimal position. The lines on the display do fall short of the expected positions so the distortion profile potentially has 1-3 degrees of extra FOV than it should although it does not cause significant distortion. The display covers the whole frame except far out in the corner.</td>
-			<td width="50%">This is the default in Pimax Play at version v1.43.7. The inner portion of the lens on the right looks better than the MeganeX and seems near perfect. However the outer portion of the lens on the left is pretty bad. The lines on the display are significantly close to the center than they should be and have a decent amount of curvature to them. 2-4 degrees of FOV likely needs to be removed from the outside of the lens to get rid of the distortion. That means a total of 4-6 degrees when combining both eyes. In this image you can also see the black edges of the display and how they are smaller than the MeganeX. Also you can calculate the per eye FOV to be around 97 degrees on the Dream Air. The calibrated distortion profile that I made for the FOV measurements came out to 96x86 per eye.</td>
+			<td width="50%">This is the default in my driver as of 1.1.0. Lines are mostly straight although it has some localized distortions likely from the camera not being in the optimal position. The lines on the display do fall short of the expected positions so the distortion profile potentially has 1-3 degrees of extra FOV than it should although it does not cause significant distortion. I got 112.7x96.5 after calibrating the distortion for my FOV measurements. The display covers the whole frame except far out in the corner.</td>
+			<td width="50%">This is the default in Pimax Play at version v1.43.7. The inner portion of the lens on the right looks better than the MeganeX and seems near perfect. However the outer portion of the lens on the left is pretty bad. The lines on the display are significantly close to the center than they should be and have a decent amount of curvature to them. 2-4 degrees of FOV likely needs to be removed from the outside of the lens to get rid of the distortion. That means a total of 4-6 degrees when combining both eyes. I got 96.0x85.9 per eye and 100x85.9 total after calibrating the distortion for my FOV measurements. In this image you can also see the black edges of the display and how they are smaller than the MeganeX. Also you can calculate the per eye FOV to be around 97 degrees on the Dream Air. The calibrated distortion profile that I made for the FOV measurements came out to 96x86 per eye.</td>
 		</tr>
 	</tbody>
 </table>
 
 
 ## Displays
-Clarity is fairly similar between them as the panels are very similar. The Dream Air has a slight edge due to it's lower per eye FOV, but once I make overlap configurable on the MeganeX the same sharpness will be possible for a given resolution and FOV. There is a slight reduction in mura on the Dream Air, but it is not significant as the MeganeX already had next to no mura. I also potentially have a cherry picked Dream Air review unit so I will have to see if this is the same across all units. The MeganeX depends on getting close to the lenses to get the best clarity. These displays are already quite a bit sharper than what current GPUs can render. Due to the hexagonal subpixel arrangement with my custom shader you can light up individual subpixels to essentially 3x the resolution and reach retina sharpness. The subpixel format is optimal for VR in my opinion. Although without the shader code, it winds up making edged slightly jagged. The BOE panels in the MeganeX seem to have a problem with what I assume is calibration near the edge of the color space which causes banding. I have some shader code to improve it but I have not released it yet.
+Clarity is fairly similar between them as the panels are very similar. The Dream Air has a slight edge due to it's lower per eye FOV, but once I make overlap configurable on the MeganeX the same sharpness will be possible for a given resolution and FOV. The PPD for the MeganeX at the center is 42 and the Dream Air is 45.  There is a slight reduction in mura on the Dream Air, but it is not significant as the MeganeX already had next to no mura. I also potentially have a cherry picked Dream Air review unit so I will have to see if this is the same across all units. The MeganeX depends on getting close to the lenses to get the best clarity. These displays are already quite a bit sharper than what current GPUs can render. Due to the hexagonal subpixel arrangement with my custom shader you can light up individual subpixels to essentially 3x the resolution and reach retina sharpness. The subpixel format is optimal for VR in my opinion. Although without the shader code, it winds up making edged slightly jagged. If you take subpixels into account you can multiply the PPD by the square root of three to get 73 PPD and 78 PPD which makes them both pretty much retina and have a minimal difference in sharpness to the eye. The BOE panels in the MeganeX seem to have a problem with what I assume is calibration near the edge of the color space which causes banding. It is pretty rare that you run into circumstances where you see it. I have some shader code to improve it but I have not released it yet.
+
+The following PPD stats were taken from the calibrated distortion profiles for both headsets.
+<table width="100%">
+	<thead>
+		<tr>
+			<th width="50%">MeganeX PPD Stats</th>
+			<th width="50%">Dream Air PPD Stats</th>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td>
+				PPD at 0°: 42.750278
+				PPD at 10°: 41.461792
+				PPD at 20°: 38.406311
+				PPD at 30°: 36.366726
+				PPD at 40°: 29.351044
+				PPD average 0° to 10°: 42.453503
+				PPD average 0° to 20°: 41.301769
+			</td>
+			<td>
+				PPD at 0°: 45.349155
+				PPD at 10°: 44.633224
+				PPD at 20°: 42.176746
+				PPD at 30°: 39.521122
+				PPD at 40°: 33.518692
+				PPD average 0° to 10°: 45.287998
+				PPD average 0° to 20°: 44.622002
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+
 
 ## Comfort
 ### MeganeX
