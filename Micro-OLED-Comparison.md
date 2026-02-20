@@ -152,31 +152,31 @@ These diagrams show the FOV and distortion of the default profiles by using a ca
 Clarity is fairly similar between them as the panels are very similar. The Dream Air has a slight edge due to it's lower per eye FOV, but once I make overlap configurable on the MeganeX the same sharpness will be possible for a given resolution and FOV. The PPD for the MeganeX at the center is 42 and the Dream Air is 45.  There is a slight reduction in mura on the Dream Air, but it is not significant as the MeganeX already had next to no mura. I also potentially have a cherry picked Dream Air review unit so I will have to see if this is the same across all units. The MeganeX depends on getting close to the lenses to get the best clarity. These displays are already quite a bit sharper than what current GPUs can render. Due to the hexagonal subpixel arrangement with my custom shader you can light up individual subpixels to essentially 3x the resolution and reach retina sharpness. The subpixel format is optimal for VR in my opinion. Although without the shader code, it winds up making edged slightly jagged. If you take subpixels into account you can multiply the PPD by the square root of three to get 73 PPD and 78 PPD which makes them both pretty much retina and have a minimal difference in sharpness to the eye. The BOE panels in the MeganeX seem to have a problem with what I assume is calibration near the edge of the color space which causes banding. It is pretty rare that you run into circumstances where you see it. I have some shader code to improve it but I have not released it yet.
 
 The following PPD stats were taken from the calibrated distortion profiles for both headsets.
-<table width="100%">
+<table>
 	<thead>
 		<tr>
-			<th width="50%">MeganeX PPD Stats</th>
-			<th width="50%">Dream Air PPD Stats</th>
+			<th>MeganeX PPD Stats</th>
+			<th>Dream Air PPD Stats</th>
 		</tr>
 	</thead>
 	<tbody>
 		<tr>
 			<td>
-				PPD at 0°: 42.750278
-				PPD at 10°: 41.461792
-				PPD at 20°: 38.406311
-				PPD at 30°: 36.366726
-				PPD at 40°: 29.351044
-				PPD average 0° to 10°: 42.453503
+				PPD at 0°: 42.750278<br>
+				PPD at 10°: 41.461792<br>
+				PPD at 20°: 38.406311<br>
+				PPD at 30°: 36.366726<br>
+				PPD at 40°: 29.351044<br>
+				PPD average 0° to 10°: 42.453503<br>
 				PPD average 0° to 20°: 41.301769
 			</td>
 			<td>
-				PPD at 0°: 45.349155
-				PPD at 10°: 44.633224
-				PPD at 20°: 42.176746
-				PPD at 30°: 39.521122
-				PPD at 40°: 33.518692
-				PPD average 0° to 10°: 45.287998
+				PPD at 0°: 45.349155<br>
+				PPD at 10°: 44.633224<br>
+				PPD at 20°: 42.176746<br>
+				PPD at 30°: 39.521122<br>
+				PPD at 40°: 33.518692<br>
+				PPD average 0° to 10°: 45.287998<br>
 				PPD average 0° to 20°: 44.622002
 			</td>
 		</tr>
