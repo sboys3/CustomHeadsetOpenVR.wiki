@@ -121,7 +121,7 @@ Both of the headsets were calibrated against the camera that was used for the di
 
 ## Distortion
 ### MeganeX
-The MeganeX generally has a good distortion profile in the latest version of my driver. However it is still not perfectly flat. The distortion profile is stored as user editable JSON files and community members have made many alternatives. Although as the person in charge of selecting the default, I think the default is best.
+The MeganeX generally has a good distortion profile in the latest version of my driver. However it is still not perfectly flat. The distortion changes when you are not in the eye box, so being a tiny bit off causes a noticeable distortion. The distortion profile is stored as user editable JSON files and community members have made many alternatives. Although as the person in charge of selecting the default, I think the default is best.
 
 ### Dream Air
 The Dream Air is still problematic at the edges. Just like the MeganeX, it will probably get better with time. I think it might require shrinking the total FOV, however it might just be that things need to be redistributed through the image to get rid of all of the extra FOV packed into the outer edges. The warping reminds me of forcing more FOV onto the MeganeX. I got 96.0x85.9 per eye and 100x85.9 total after calibrating the distortion for my FOV measurements. There is a chance I have done something wrong so don't treat this as an absolute fact but I am somewhat confident as it looks correct in the headset. I intend to update this with any developments.
@@ -210,7 +210,7 @@ The Dream Air lighthouse tracking is also good. Do to the larger face plate, it 
 The MeganeX MK1 has some significant startup issues for some people. However the MK2 is better and quicker. Using my driver helps with the startup issues. The new style of adapter on the MK2 is also better than the old L adapter that many of us had to replace. The included controller dongle is not great when paired with the weak radios of the Index controllers. Other controllers or other dongles are likely to work better. I use a Vive to pair my Index controllers to. As stated the tether uses a common standard which makes using 3rd party cables possible. Linux support is somewhat complete but an nvidia bug prevents it from displaying to both eyes. The hinge mechanism may also develop some play over time. The lens coating is very scratch prone, so make sure to get plain lens inserts even if you do not need to correct for vision.
 
 ### Dream Air
-The Dream Air also has given me troubles starting up with Pimax Play. It also refuses to connect while the MeganeX DisplayPort is connected. Somehow it hangs my entire system, host and all, if I boot up my windows VM with the Dream Air's DisplayPort connected. The integrated controller radios are OK but not great. The original Vive's radios are significantly better. The cable is proprietary and not possible to replace without Pimax. The proprietary cable is also integrated into the headset strap, so it will need to be replaced as one. On Linux the USB devices are not properly detected which will hamper future support. I am a little concerned about how the face gasket interacts with the USB-C expansion port. It puts pressure and potentially pulls on the center contacts of the port which sticks up slightly above the frame of the headset. I have already reinforced around it to avoid damaging it. The overall durability will have to be seen as it is brand new.
+The Dream Air also has given me troubles starting up with Pimax Play. It also refuses to connect while the MeganeX DisplayPort is connected. Somehow it hangs my entire system, host and all, if I boot up my windows VM with the Dream Air's DisplayPort connected. Having just the link box's USB cable plugged in is enough to cause the hang. The integrated controller radios are OK but not great. The original Vive's radios are significantly better. The cable is proprietary and not possible to replace without Pimax. The proprietary cable is also integrated into the headset strap, so it will need to be replaced as one. On Linux the USB devices are not properly detected which will hamper future support and may be related to the hanging. I am a little concerned about how the face gasket interacts with the USB-C expansion port. It puts pressure and potentially pulls on the center contacts of the port which sticks up slightly above the frame of the headset. I have already reinforced around it to avoid damaging it. The overall durability will have to be seen as it is brand new.
 
 
 ## Software
@@ -246,3 +246,7 @@ This was the process I used for calibrating the Dream Air. The results look pret
 		</tr>
 	</tbody>
 </table>
+
+### Vive Distortion
+I also captured the distortion profile of the original Vive to verify my method of using a calibrated camera through the lenses. The Vive has pretty much no distortion and that shows up here with almost perfect alignment. So I believe that my other tests using the calibrated camera are accurate.
+<td><img src="Files/Micro-OLED-Comparison/Vive-distortion.webp" width="400"></td>
