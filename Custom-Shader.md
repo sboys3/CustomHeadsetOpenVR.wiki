@@ -7,6 +7,7 @@ The Custom Shader is a powerful feature that replaces SteamVR's default distorti
 - **Disabled by Default**: The custom shader is disabled by default because it has the potential to break with future versions of SteamVR
 - **Settings Location**: All custom shader settings are found in the **General** tab of the Custom Headset GUI under the **Custom Shader** section
 - **Changes Apply Immediately**: Settings take effect immediately without requiring a restart
+- **Compatibility Warning**: The custom shader has the potential to completely break SteamVR while enabled after a future SteamVR update. Disable it if you experience issues or compatibility problems.
 
 ---
 
@@ -18,11 +19,11 @@ When enabled, this replaces SteamVR's default distortion shaders with the custom
 
 ---
 
-## Enable for Other Headsets
+## Enable for Other Native HMDs
 
 **Toggle**: Apply the custom shader to non-Custom Headset drivers (e.g., official Vive, Index, Beyond, etc.)
 
-This allows you to use custom shader features like sampling filters and color correction with other VR headsets.
+This allows you to use custom shader features like sampling filters and color correction with other native VR headsets. Non-native SteamVR headsets (like Quest, etc.) will not work.
 
 ---
 
@@ -32,7 +33,7 @@ The sampling filter are run directly in the distortion shader and therefore can 
 
 ### Filter Comparison
 
-I prefer disabling anti-aliasing in games and then using FXA2 CAS. It filter does somewhat work like an upscaler despite being an amalgamation of an anti aliasing and sharpening function. It makes the image sharper while avoiding shimmering.
+I prefer disabling anti-aliasing in games and then using FXAA2 CAS. It filter does somewhat work like an upscaler despite being an amalgamation of an anti aliasing and sharpening function. It makes the image sharper while avoiding shimmering.
 
 Different filters have different amounts of samples. Higher amounts of samples have more of a performance cost. The cost scales with the resolution of the headset display, not the SteamVR resolution.
 
@@ -86,6 +87,18 @@ Different filters have different amounts of samples. Higher amounts of samples h
 #### Nearest Neighbor
 - **Samples**: 1 per subpixel
 - **Description**: No interpolation; each output pixel uses the nearest input pixel. Can appear blocky but preserves sharp edges and is fastest.
+
+### Enable Filter for Overlay
+**Toggle**: Apply the sampling filter to UI overlays
+
+When disabled (default), UI overlays like the SteamVR dashboard use simple bilinear sampling instead of the configured sampling filter. This improves performance by only applying complex filtering to the game. When enabled, the same sampling filter is applied to overlays as to the main scene.
+
+**Note**: Even when the menu is closed and there are no overlays, enabling this causes some decrease in performance. The SteamVR background is also an overlay, so the filters will have no effect outside of games when this is off.
+
+### Enable Filter for Dashboard
+**Toggle**: Apply the sampling filter when the SteamVR dashboard is open
+When enabled, the sampling filter activates for overlays only when the SteamVR dashboard is actually visible, so there is no performance impact when the dashboard is closed. This does cause a brief lag spike when opening or closing the dashboard. The driver cannot detect if the menu is open at startup, so the dashboard will need to be re-opened for this to take effect.
+
 
 ---
 
@@ -142,8 +155,7 @@ Adjusts the gamma curve of the image. Higher values make darker areas brighter, 
 
 This feature samples each color channel (R, G, B) from slightly different positions that correspond to the actual physical location of subpixels on the display. This can dramatically improve sharpness:
 
-- **MeganeX**: Can extract detail from up to 500% of 1:1 resolution due to the hexagonal subpixel arrangement
-- **Dream Air**: Can extract detail from up to 500% of 1:1 resolution due to the hexagonal subpixel arrangement, but is not implemented yet
+- **MeganeX** and **Dream Air**: Can extract detail from up to 500% of 1:1 resolution due to the hexagonal subpixel arrangement
 - **Vive**: Also supported with slight improvements
 - **Other headsets**: Has no effect
 
@@ -182,13 +194,24 @@ This has no effect on other headsets.
 
 **Also reduces banding** at the edges of the color space on BOE panels in the MeganeX.
 
+### sRGB White Point Correction
+
+**Toggle**: Correct the white point in addition to the color gamut mapping
+
+When enabled, uses an alternative color correction matrix that also corrects the display's white point to the official DCI-P3 standard. This can result in a slightly warmer or cooler image depending on the display, but provides more accurate color reproduction overall.
+
 ---
 
 ## Lens Color Correction
 
 **Toggle**: Correct for color variations across the lens surface
 
-On the MeganeX, the center of the lenses has a warmer (more red/green) color cast. This setting applies a radial color correction to compensate, resulting in more uniform colors across the entire field of view.
+Applies a radial color correction to compensate for color non-uniformity across the lens surface:
+
+- **MeganeX**: The center of the lenses has a warmer (more red/green) color cast. The correction adjusts the red, green, and blue channels based on distance from center to compensate.
+- **Dream Air**: Has a red tint around the edges of the lenses. The correction reduces the red channel and slightly adjusts green toward the periphery.
+
+This results in more uniform colors across the entire field of view. Has no effect on other headsets.
 
 ---
 
@@ -231,6 +254,7 @@ The shader system watches the shader source directory for file changes. When the
 2. **Shader Identification**: Each shader is identified by the first 32 bytes of its bytecode (which contains a hash)
 3. **Shader Replacement**: When a matching shader is found, it is replaced with a custom-compiled version
 4. **Runtime Compilation**: The custom shader is compiled from the HLSL source using `D3DCompileFromFile` with various preprocessor defines based on current settings
+5. **Shader Cache**: Shaders are cached based on a hash of the code and defines, this avoids the cost of re-compilation and decreases the length of the lag spike when reloading shaders.
 
 ### Performance Considerations
 
@@ -242,3 +266,4 @@ The shader system watches the shader source directory for file changes. When the
 ### Debugging
 - Compiler error messages are saved to `.txt` files next to the shader source for inspection
 - The shader can be forced to reload by modifying the source file
+- vrcompositor.exe can be started in Visual Studio to get log output.

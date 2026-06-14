@@ -148,11 +148,22 @@ These diagrams show the FOV and distortion of the default profiles by using a ca
 </table>
 
 
+## A Note On How Lens Distortion Strength Does NOT Effect Performance
+The main thing I want to get across is that 1:1 resolutions are a ceiling of clarity and have absolutely no bearing on sharpness or performance of resolutions below them. Only changes in 1:1 caused by per eye FOV differences change sharpness and performance. Distortion amount of the headset does not. I want to share this to clear up the common myth that headsets that require more distortion correction are harder to drive.
+
+I actually had the wrong idea about what 1:1 resolutions meant for headsets and what headsets with higher distortion did to the sharpness and performance. Having to go through the whole driver making process showed me how it actually worked.
+
+When rendering resolutions below the 1:1 the only headset specific thing that effects sharpness is the per eye FOV. Per eye FOV is the only factor that determines how hard to drive a headset is. If your cropped the per eye FOV on the BSB2 and the Crystal Super 57PPD(a headsets that requires significantly more distortion correction) to the same per eye FOV and then displayed the same resolution on them, the sharpness will look near identical as long as it has not hit either 1:1 ceiling. Extreme amounts of distortion correction can make the outsides of the lens have lower PPDs but they do not make the headset harder to drive. On the contrary, higher distortion correction actually just make it possible to get more sharpness out of the center with higher resolutions if desired.
+Of course there are other factors like subpixel sampling pushing the ceiling even higher or foveation making rendering easier, but per eye FOV is the only factor that changes how sharp the rendered image is at a given resolution. It only starts to diverge between headsets for a given per eye FOV when you hit limits of the headset such as the 1:1 ceiling or lens clarity issues.
+
+Essentially how headset rendering works is that the game renders identically to how a flat screen that takes up the same FOV of your vision would. Then you look through the distorted screen door effect of the headset to view that flat screen. The distortion profile does the job of mapping the pixels on the warped screen of the headset onto the correct locations of the flat rendered screen. Hence, it is the resolution and FOV that the flat render that effect the sharpness the most. The fineness of the screen on the headset(the 1:1 at the center) provides an upper ceiling on how much sharpness you can view on the rendered flat screen. The image is always resampled even at exactly 1:1 because the pixel grids do not line up between the screen and the rendered flat image. Aspheric lenses just concentrate more of the headset pixels in the center making the center sharper at the expense of the edges.
+
+
 ## Displays
-# MeganeX
+### MeganeX
 Clarity is fairly similar between them as the panels are very similar. The PPD for the MeganeX at the center is 42. The MeganeX depends on getting close to the lenses to get the best clarity. These displays are already quite a bit sharper than what current GPUs can render. Due to the hexagonal subpixel arrangement with my custom shader you can light up individual subpixels to essentially 3x the resolution and reach retina sharpness. The subpixel format is optimal for VR in my opinion. Although without the shader code, it winds up making edged slightly jagged. If you take subpixels into account you can multiply the PPD by the square root of three to get 73 for the MeganeX PPD and 78 PPD for the Dream Air which makes them both pretty much retina and have a minimal difference in sharpness to the eye. The BOE panels in the MeganeX seem to have a problem with what I assume is calibration near the edge of the color space which causes banding. It is pretty rare that you run into circumstances where you see it. I have some shader code to improve it but I have not released it yet. The MeganeX supports 72, 75, and 90Hz refresh rates.
 
-# Dream Air
+### Dream Air
 The Dream Air has a slight edge due to it's lower per eye FOV, but once I make overlap configurable on the MeganeX the same sharpness will be possible for a given resolution and FOV. The PPD in the center of the Dream Air is 45. There is a slight reduction in mura on the Dream Air, but it is not significant as the MeganeX already had next to no mura. I also potentially have a cherry picked Dream Air review unit so I will have to see if this is the same across all units. The Dream Air supports 72 and 90Hz refresh rates.
 
 The following PPD stats were taken from the calibrated distortion profiles for both headsets.
