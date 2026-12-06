@@ -11,19 +11,20 @@ The Custom Shader is a powerful feature that replaces SteamVR's default distorti
 
 ---
 
-## Enable Custom Shader
+## Enabling the Custom Shader
 
-**Toggle**: Enable/Disable the custom shader system
+The custom shader is controlled by a master toggle plus per-headset toggles that determine which headsets it applies to:
 
-When enabled, this replaces SteamVR's default distortion shaders with the custom shader that provides all the features documented below.
+| Toggle | Applies to |
+|--------|------------|
+| **Enable Custom Shader** | The master on/off switch for the whole system |
+| **Enable for MeganeX 8K** | The MeganeX 8K |
+| **Enable for Pimax Headsets** | All Pimax headsets supported by this driver |
+| **Enable for Other Native HMDs** | Any other native SteamVR headset that doesn't have a dedicated toggle (Vive, Index, Beyond, etc.) |
 
----
+In vendor-specific GUI builds (such as the "Pimax UI" build distributed by Pimax) only the toggle relevant to that vendor is shown. In the neutral build an additional "Enable for Other HMDs" toggle also appears, which controls the same "Other" setting.
 
-## Enable for Other Native HMDs
-
-**Toggle**: Apply the custom shader to non-Custom Headset drivers (e.g., official Vive, Index, Beyond, etc.)
-
-This allows you to use custom shader features like sampling filters and color correction with other native VR headsets. Non-native SteamVR headsets (like Quest, etc.) will not work.
+When enabled, this replaces SteamVR's default distortion shaders with the custom shader that provides all the features documented below. This allows you to use custom shader features like sampling filters and color correction with other native VR headsets. Non-native SteamVR headsets (like Quest, etc.) will not work.
 
 ---
 
@@ -124,7 +125,11 @@ When enabled, contrast is applied before gamma correction, which can produce mor
 
 **Toggle**: Enable independent contrast controls for left and right eyes
 
-When enabled, you can adjust contrast separately for each eye to compensate for display unevenness. The same settings are available.
+When enabled, you can adjust the following separately for each eye to compensate for display unevenness:
+
+- **Contrast Left Eye** / **Contrast Right Eye** (1-100)
+- **Contrast Midpoint Left Eye** / **Contrast Midpoint Right Eye** (0-100)
+- **Linear Per Eye Contrast**: applies the per-eye contrast in linear color space, like the main Contrast Linear setting
 
 
 ---
@@ -247,14 +252,16 @@ The shader system watches the shader source directory for file changes. When the
 
 - **Shader Source**: `distort_ps_layered.hlsl` - The main pixel shader source file
 - **Shader Replacement Logic**: `ShaderReplacement.cpp` - Handles shader hooking and replacement
+- **Shader Decoding**: `ShaderDecode.cpp` - Decodes the constant buffer and variable definitions from the original SteamVR shader bytecode
 
 ### How It Works
 
 1. **Shader Hooking**: When the driver initializes, it hooks the `CreatePixelShader` function of the Direct3D 11 device
 2. **Shader Identification**: Each shader is identified by the first 32 bytes of its bytecode (which contains a hash)
 3. **Shader Replacement**: When a matching shader is found, it is replaced with a custom-compiled version
-4. **Runtime Compilation**: The custom shader is compiled from the HLSL source using `D3DCompileFromFile` with various preprocessor defines based on current settings
-5. **Shader Cache**: Shaders are cached based on a hash of the code and defines, this avoids the cost of re-compilation and decreases the length of the lag spike when reloading shaders.
+4. **Variable Decoding**: Instead of hard-coding the constant buffer layout, the driver decodes the variable definitions from the original SteamVR shader's bytecode and substitutes them into the custom source at a `SHADER_VARIABLES` token. This keeps the custom shader working when SteamVR adds new fields to its distortion shader (for example SteamVR 2.17.7 added `matRendered1`, `matInvRendered1`, `g_flTargetNDCZ`, and `g_bSceneRotationOnlyReprojection`).
+5. **Runtime Compilation**: The custom shader is compiled from the HLSL source using `D3DCompileFromFile` with various preprocessor defines based on current settings
+6. **Shader Cache**: Shaders are cached based on a hash of the code and defines, this avoids the cost of re-compilation and decreases the length of the lag spike when reloading shaders.
 
 ### Performance Considerations
 

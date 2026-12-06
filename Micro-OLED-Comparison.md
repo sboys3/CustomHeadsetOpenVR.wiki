@@ -232,6 +232,8 @@ Because my driver runs the MeganeX as a native SteamVR headset, the experience i
 I am not fond of how Pimax Play intercepts all lighthouse VR devices before sending them to SteamVR. As you might expect from someone who made an open source driver, I also detest hardware that requires creating an account and logging in which Pimax Play seems to require. I do not appreciate how it resets my SteamVR background and a few other settings every time I launch it. I have already stumbled across a bug on the first day where having 2 headset connected causes the frames to alternate between the two headset positions. It also constantly takes a few minutes to detect and start the headset on my PC. The eye tracking also failed to work at all for me some times. Despite my gripes it does have a decent amount of customization. The internal hub that the internal lighthouse dongles are connected to supports MTT so it will not cause bandwidth issues.  
 However, I have confirmed that Dream Air could run as a native SteamVR headset and just like the MeganeX it improves the startup reliability.
 
+**Update (1.3.0):** The Dream Air (and the newer Dream Air SE) can now run fully natively in this driver with Lighthouse tracking, with no Pimax Play at all. With Pimax OpenPort running, the driver can also pull eye tracking, IPD, and visibility meshes from PVR.
+
 [Todo Performance Benchmarks]
 
 
